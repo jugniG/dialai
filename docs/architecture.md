@@ -89,11 +89,15 @@ idempotency.
 
 ## Postgres
 
-One Postgres database holds sites, payments, orders and deployments. Locally it
-is a container; on the VM it can be the same container or a managed instance
-(Supabase, Neon) via `DATABASE_URL`. The schema is plain `public` tables; the
-starter's Prisma-style `?schema=` parameter is still honoured by flipping the
-session `search_path`.
+One Postgres database holds sites, payments, orders and deployments, in the
+schema named by `?schema=` in `DATABASE_URL` (currently `dialsite`). The schema
+is declared with `pgSchema()` so drizzle-kit qualifies every table and foreign
+key; the same parameter is applied as the session `search_path` for raw SQL.
+
+Supabase's pooler serves a certificate signed by its own CA, which Node does not
+trust, so the URL uses `sslmode=no-verify`: still TLS, but the certificate is not
+pinned. On the deployment VM, switch to `sslmode=verify-full` and mount
+Supabase's CA instead.
 
 Why not SQLite: the plan assumed one disk, but Postgres costs nothing extra on a
 single VM and keeps the option to move the database off the box without a

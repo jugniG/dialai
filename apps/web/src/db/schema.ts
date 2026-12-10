@@ -1,6 +1,18 @@
-import { integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core'
 import { createId } from '@paralleldrive/cuid2'
 import { relations } from 'drizzle-orm'
+import { integer, pgSchema, text, timestamp } from 'drizzle-orm/pg-core'
+
+// drizzle-kit reads this file outside the app, so the schema has to come from
+// the same `?schema=` the app uses. No env.ts here on purpose.
+function getSchemaName(url = process.env.DATABASE_URL ?? ''): string {
+  try {
+    return new URL(url).searchParams.get('schema') ?? 'public'
+  } catch {
+    return 'public'
+  }
+}
+
+export const appSchema = pgSchema(getSchemaName())
 
 export const PROJECT_KINDS = ['landing', 'webapp'] as const
 export type ProjectKind = (typeof PROJECT_KINDS)[number]
@@ -20,7 +32,7 @@ const updatedAt = () =>
     .defaultNow()
     .$onUpdate(() => new Date())
 
-export const sites = pgTable('sites', {
+export const sites = appSchema.table('sites', {
   id: id(),
   slug: text('slug').notNull().unique(),
   // One site per phone number: the caller's number is the account.
@@ -34,7 +46,7 @@ export const sites = pgTable('sites', {
   updatedAt: updatedAt(),
 })
 
-export const payments = pgTable('payments', {
+export const payments = appSchema.table('payments', {
   id: id(),
   siteId: text('site_id')
     .notNull()
@@ -45,7 +57,7 @@ export const payments = pgTable('payments', {
   createdAt: createdAt(),
 })
 
-export const orders = pgTable('orders', {
+export const orders = appSchema.table('orders', {
   id: id(),
   siteId: text('site_id')
     .notNull()
@@ -59,7 +71,7 @@ export const orders = pgTable('orders', {
 })
 
 // The live deployment is whatever the last row points at.
-export const deployments = pgTable('deployments', {
+export const deployments = appSchema.table('deployments', {
   id: id(),
   siteId: text('site_id')
     .notNull()
