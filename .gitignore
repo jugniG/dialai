@@ -1,0 +1,26 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+.env
+.env.*
+!.env.example
+
+.output
+.nitro
+.tanstack
+.vinxi
+.wrangler
+__unconfig*
+
+# SQLite databases and per-site folders live on disk, not in git.
+data/
+*.db
+*.db-shm
+*.db-wal
+
+.vscode/*
+!.vscode/extensions.json
