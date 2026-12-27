@@ -1,0 +1,60 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    env_file:
+      - ../.env
+    environment:
+      SITES_ROOT: /data/sites
+      LIVE_ROOT: /data/live
+      TEMPLATES_ROOT: /app/templates
+      WEB_INTERNAL_URL: http://web:3000
+    volumes:
+      - sites:/data/sites
+      - live:/data/live
+      - db:/data
+    expose:
+      - "3000"
+    depends_on:
+      - opencode
+    restart: unless-stopped
+
+  opencode:
+    image: ghcr.io/anomalyco/opencode:latest
+    command: ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
+    working_dir: /data/sites
+    environment:
+      OPENCODE_SERVER_TOKEN: ${OPENCODE_SERVER_TOKEN:-}
+      # Builder model credentials are passed explicitly; no Twilio/Dodo secrets.
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      GOOGLE_GENERATIVE_AI_API_KEY: ${GOOGLE_GENERATIVE_AI_API_KEY:-}
+    volumes:
+      - sites:/data/sites
+    expose:
+      - "4096"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-app.localhost}
+      PREVIEW_DOMAIN: ${PREVIEW_DOMAIN:-preview.localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  sites:
+  live:
+  db:
+  caddy_data:
+  caddy_config:

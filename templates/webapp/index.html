@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{BUSINESS_NAME}} — Menu &amp; pickup</title>
+    <meta
+      name="description"
+      content="{{BUSINESS_NAME}} — order online for local pickup."
+    />
+    <meta name="dialsite-site-id" content="{{SITE_ID}}" />
+    <meta name="dialsite-api-base" content="{{API_BASE}}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#menu">Skip to menu</a>
+
+    <header class="site-head">
+      <a class="brand" href="#top">{{BUSINESS_NAME}}</a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#menu">Menu</a>
+        <a href="#story">Our story</a>
+      </nav>
+      <button
+        id="cart-open"
+        class="cart-button"
+        type="button"
+        aria-controls="cart"
+        aria-expanded="false"
+      >
+        Basket
+        <span id="cart-count" class="count">0</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Fresh today · local pickup</p>
+          <h1>Baked this morning.<br /><em>Gone by noon.</em></h1>
+          <!-- BUILDER: replace this with the specific thing this business sells
+               and why someone should order it. Use the caller's own details. -->
+          <p class="lede">
+            A small neighbourhood kitchen making a short list of good things.
+            Order here, pay online, and pick it up while it is still warm.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">See the menu</a>
+            <a class="text-link" href="#story">Our story <span>→</span></a>
+          </div>
+          <p class="hero-note">
+            Pickup only · card payments run in test mode
+          </p>
+        </div>
+
+        <div class="hero-stack" aria-hidden="true">
+          <div class="stack-card stack-back">
+            <span class="stack-label">Today</span>
+            <span class="stack-mark">✳</span>
+          </div>
+          <div class="stack-card stack-middle">
+            <span class="stack-label">Small batch</span>
+            <span class="stack-mark">◒</span>
+          </div>
+          <div class="stack-card stack-front">
+            <span class="stack-label">{{BUSINESS_NAME}}</span>
+            <span class="stack-big">Fresh<br />daily</span>
+            <span class="stack-since">Made nearby</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="menu-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The menu</p>
+            <h2>Today's <em>good things.</em></h2>
+          </div>
+          <p class="section-note">
+            Everything is made in small batches. If something is sold out, it
+            will be back tomorrow.
+          </p>
+        </div>
+
+        <div id="menu-status" class="menu-status" role="status">
+          Loading the menu…
+        </div>
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="story" class="story">
+        <div class="story-head">
+          <p class="eyebrow">Our story</p>
+          <h2>Small batches,<br /><em>real ingredients.</em></h2>
+        </div>
+        <div class="story-copy">
+          <!-- BUILDER: rewrite these two paragraphs with the caller's story,
+               neighbourhood and ingredients. Do not invent awards or reviews. -->
+          <p>
+            We keep the list short on purpose. A few things, made properly, with
+            ingredients we can name and people we can see.
+          </p>
+          <p>
+            Everything is made close to where it is sold. Order ahead, come by,
+            and say hello — that is the whole idea.
+          </p>
+        </div>
+      </section>
+
+      <section class="visit-strip">
+        <div>
+          <p class="eyebrow">Pickup</p>
+          <h2>Order here. Collect nearby.</h2>
+        </div>
+        <div class="visit-copy">
+          <!-- BUILDER: add the caller's real pickup address and hours when they
+               give them. Never invent a location. -->
+          <p>
+            Pick up at the shop. We will have your order bagged and ready under
+            the name you use at checkout.
+          </p>
+          <p class="visit-small">
+            Need a custom order? Call and ask — we like a challenge.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>{{BUSINESS_NAME}}</span>
+      <span>© {{YEAR}} · Made and sold locally</span>
+    </footer>
+
+    <div id="cart-overlay" class="overlay" hidden></div>
+
+    <aside
+      id="cart"
+      class="cart"
+      aria-labelledby="cart-title"
+      aria-hidden="true"
+    >
+      <div class="cart-head">
+        <div>
+          <p class="eyebrow">Your order</p>
+          <h2 id="cart-title">Basket</h2>
+        </div>
+        <button
+          id="cart-close"
+          class="icon-button"
+          type="button"
+          aria-label="Close basket"
+        >
+          ×
+        </button>
+      </div>
+
+      <p id="cart-empty" class="cart-empty">
+        Nothing in the basket yet. Add something from the menu.
+      </p>
+
+      <ul id="cart-items" class="cart-items"></ul>
+
+      <div id="cart-summary" class="cart-summary" hidden>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+
+        <label class="field" for="customer-name">
+          <span>Name for pickup <span class="optional">optional</span></span>
+          <input
+            id="customer-name"
+            name="customerName"
+            type="text"
+            maxlength="80"
+            autocomplete="name"
+            placeholder="Who is picking it up?"
+          />
+        </label>
+
+        <p id="checkout-error" class="checkout-error" role="alert"></p>
+
+        <button id="checkout" class="button button-wide" type="button">
+          Pay and place order
+        </button>
+        <p class="checkout-note">
+          You will be taken to a secure payment page. Card payments run in test
+          mode.
+        </p>
+      </div>
+    </aside>
+
+    <div id="success" class="success" hidden>
+      <div class="success-card">
+        <span class="success-check" aria-hidden="true">✓</span>
+        <p class="eyebrow">Order confirmed</p>
+        <h2>Thank you.<br /><em>It is in the oven.</em></h2>
+        <p>
+          Your payment went through. We will have your order ready for pickup.
+        </p>
+        <button id="success-close" class="button" type="button">
+          Back to the menu
+        </button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

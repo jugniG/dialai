@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{BUSINESS_NAME}}</title>
+    <meta
+      name="description"
+      content="{{BUSINESS_NAME}} — a small local business. Come by, or get in touch."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <a class="wordmark" href="#top">{{BUSINESS_NAME}}</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#work">What we do</a>
+        <a href="#look">A look inside</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="nav-cta" href="#visit">Come by</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">Small business · made locally</p>
+          <h1>Good work,<br /><em>made close to home.</em></h1>
+          <!-- BUILDER: replace this paragraph with a specific, concrete description
+               of what this business makes or does, using only what the caller said. -->
+          <p class="lede">
+            {{BUSINESS_NAME}} is a small local business. Come by for the thing
+            we are known for, or call and we will help you find what you need.
+          </p>
+          <div class="actions">
+            <a class="button" href="#work">See what we do</a>
+            <a class="text-link" href="#visit">Find us <span>→</span></a>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>Made</dt>
+              <dd>In small batches</dd>
+            </div>
+            <div>
+              <dt>Open</dt>
+              <dd>Today</dd>
+            </div>
+            <div>
+              <dt>Find us</dt>
+              <dd>On the high street</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-frame">
+            <svg viewBox="0 0 520 620" role="presentation">
+              <defs>
+                <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ede3cf" />
+                  <stop offset="1" stop-color="#e2d5ba" />
+                </linearGradient>
+                <linearGradient id="moss" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#46624a" />
+                  <stop offset="1" stop-color="#2f4635" />
+                </linearGradient>
+              </defs>
+              <rect width="520" height="620" fill="url(#paper)" />
+              <circle cx="402" cy="132" r="58" fill="#d18a5e" />
+              <path
+                d="M96 512V286c0-86 70-156 156-156s156 70 156 156v226z"
+                fill="url(#moss)"
+              />
+              <path
+                d="M170 512V320c0-46 37-83 83-83s83 37 83 83v192z"
+                fill="#f6f1e4"
+                opacity=".92"
+              />
+              <g
+                stroke="#6f7d5d"
+                stroke-width="3"
+                fill="none"
+                stroke-linecap="round"
+              >
+                <path d="M62 420c40-8 70-32 84-70" />
+                <path d="M80 454c30-2 52-18 66-46" />
+                <path d="M68 380c18 2 34 12 46 28" />
+                <path d="M438 366c-28-6-46-24-54-52" />
+                <path d="M448 402c-22-2-38-14-48-34" />
+              </g>
+              <g fill="#8a4c31">
+                <circle cx="146" cy="148" r="5" />
+                <circle cx="118" cy="176" r="3" />
+                <circle cx="170" cy="190" r="3.5" />
+              </g>
+              <text
+                x="96"
+                y="566"
+                fill="#3c3a31"
+                font-family="Fraunces, Georgia, serif"
+                font-size="22"
+                font-style="italic"
+              >
+                {{BUSINESS_NAME}}
+              </text>
+            </svg>
+          </div>
+          <div class="art-note">
+            <span>01</span>
+            <p>Made by hand,<br />in a small room.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="section-head">
+          <p class="eyebrow">What we do</p>
+          <h2>A short list of <em>good things.</em></h2>
+          <!-- BUILDER: swap these three cards for the actual offerings the caller
+               described. Keep titles short and concrete. -->
+          <p class="section-lede">
+            Everything here is made or chosen by us. If you are not sure what to
+            get, ask — we like helping.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card-number">01</span>
+            <h3>Made here</h3>
+            <p>
+              Small batches, real ingredients, and the kind of care you can
+              taste. Made in the same room you are standing in.
+            </p>
+            <span class="card-rule"></span>
+          </article>
+          <article class="card">
+            <span class="card-number">02</span>
+            <h3>Made for you</h3>
+            <p>
+              Need something for a table, a gift or a quiet Tuesday? Tell us
+              what you have in mind and we will make it work.
+            </p>
+            <span class="card-rule"></span>
+          </article>
+          <article class="card">
+            <span class="card-number">03</span>
+            <h3>Made nearby</h3>
+            <p>
+              We are part of this neighbourhood. Local suppliers, local people,
+              and a door that is usually open.
+            </p>
+            <span class="card-rule"></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="look" id="look">
+        <div class="look-head">
+          <p class="eyebrow">A look inside</p>
+          <h2>Come see for <em>yourself.</em></h2>
+        </div>
+        <div class="gallery">
+          <!-- BUILDER: replace these three tiles with the uploaded photos when
+               they exist, e.g. <img src="assets/uploads/upload-...jpg" alt="...">.
+               Use only photos the caller owns. -->
+          <figure class="tile tile-a">
+            <figcaption>The room</figcaption>
+          </figure>
+          <figure class="tile tile-b">
+            <figcaption>The work</figcaption>
+          </figure>
+          <figure class="tile tile-c">
+            <figcaption>The neighbourhood</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="visit" id="visit">
+        <div class="visit-copy">
+          <p class="eyebrow">Visit</p>
+          <h2>We would love to <em>see you.</em></h2>
+          <p>
+            Walk in, call ahead, or send a message. If you need something
+            specific, give us a little notice and we will do our best.
+          </p>
+          <!-- BUILDER: put the caller's real phone number in the tel: link and
+               the visible label. Remove the line if they did not give one. -->
+          <a class="button button-light" href="tel:">Call {{BUSINESS_NAME}}</a>
+        </div>
+        <div class="visit-details">
+          <div class="detail">
+            <h3>Find us</h3>
+            <!-- BUILDER: replace with the caller's address, or remove this row. -->
+            <p>On the high street.<br />Ask us for the exact door.</p>
+          </div>
+          <div class="detail">
+            <h3>Hours</h3>
+            <!-- BUILDER: replace with the hours the caller gave. Never invent them. -->
+            <p>Open today.<br />Call for today's hours.</p>
+          </div>
+          <div class="detail">
+            <h3>Talk to us</h3>
+            <p>For orders, questions<br />and special requests.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>{{BUSINESS_NAME}}</span>
+      <span>© {{YEAR}}</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

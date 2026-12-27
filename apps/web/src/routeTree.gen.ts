@@ -10,33 +10,327 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LiveRouteImport } from './routes/live'
+import { Route as DevSiteIdRouteImport } from './routes/dev/$siteId'
+import { Route as OrdersTokenRouteImport } from './routes/orders/$token'
+import { Route as SSiteIdRouteImport } from './routes/s/$siteId'
+import { Route as UTokenRouteImport } from './routes/u/$token'
+import { Route as ApiDodoWebhookRouteImport } from './routes/api/dodo/webhook'
+import { Route as ApiLiveEventsRouteImport } from './routes/api/live/events'
+import { Route as ApiLiveStateRouteImport } from './routes/api/live/state'
+import { Route as ApiOrdersTokenRouteImport } from './routes/api/orders/$token'
+import { Route as ApiPreviewSplatRouteImport } from './routes/api/preview/$'
+import { Route as ApiSmsIncomingRouteImport } from './routes/api/sms/incoming'
+import { Route as ApiUploadTokenRouteImport } from './routes/api/upload/$token'
+import { Route as ApiVoiceIncomingRouteImport } from './routes/api/voice/incoming'
+import { Route as ApiDevSiteIdTellRouteImport } from './routes/api/dev/$siteId/tell'
+import { Route as ApiInternalBuilderCreateProjectRouteImport } from './routes/api/internal/builder/create-project'
+import { Route as ApiInternalBuilderDeployRouteImport } from './routes/api/internal/builder/deploy'
+import { Route as ApiInternalBuilderRevertRouteImport } from './routes/api/internal/builder/revert'
+import { Route as ApiInternalBuilderTellVoiceRouteImport } from './routes/api/internal/builder/tell-voice'
+import { Route as ApiSitesSiteIdCheckoutRouteImport } from './routes/api/sites/$siteId/checkout'
+import { Route as ApiSitesSiteIdEventsRouteImport } from './routes/api/sites/$siteId/events'
+import { Route as ApiSitesSiteIdOrdersRouteImport } from './routes/api/sites/$siteId/orders'
+import { Route as ApiSitesSiteIdStateRouteImport } from './routes/api/sites/$siteId/state'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LiveRoute = LiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevSiteIdRoute = DevSiteIdRouteImport.update({
+  id: '/dev/$siteId',
+  path: '/dev/$siteId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersTokenRoute = OrdersTokenRouteImport.update({
+  id: '/orders/$token',
+  path: '/orders/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SSiteIdRoute = SSiteIdRouteImport.update({
+  id: '/s/$siteId',
+  path: '/s/$siteId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UTokenRoute = UTokenRouteImport.update({
+  id: '/u/$token',
+  path: '/u/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDodoWebhookRoute = ApiDodoWebhookRouteImport.update({
+  id: '/api/dodo/webhook',
+  path: '/api/dodo/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLiveEventsRoute = ApiLiveEventsRouteImport.update({
+  id: '/api/live/events',
+  path: '/api/live/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLiveStateRoute = ApiLiveStateRouteImport.update({
+  id: '/api/live/state',
+  path: '/api/live/state',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOrdersTokenRoute = ApiOrdersTokenRouteImport.update({
+  id: '/api/orders/$token',
+  path: '/api/orders/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPreviewSplatRoute = ApiPreviewSplatRouteImport.update({
+  id: '/api/preview/$',
+  path: '/api/preview/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSmsIncomingRoute = ApiSmsIncomingRouteImport.update({
+  id: '/api/sms/incoming',
+  path: '/api/sms/incoming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadTokenRoute = ApiUploadTokenRouteImport.update({
+  id: '/api/upload/$token',
+  path: '/api/upload/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVoiceIncomingRoute = ApiVoiceIncomingRouteImport.update({
+  id: '/api/voice/incoming',
+  path: '/api/voice/incoming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDevSiteIdTellRoute = ApiDevSiteIdTellRouteImport.update({
+  id: '/api/dev/$siteId/tell',
+  path: '/api/dev/$siteId/tell',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiInternalBuilderCreateProjectRoute =
+  ApiInternalBuilderCreateProjectRouteImport.update({
+    id: '/api/internal/builder/create-project',
+    path: '/api/internal/builder/create-project',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiInternalBuilderDeployRoute =
+  ApiInternalBuilderDeployRouteImport.update({
+    id: '/api/internal/builder/deploy',
+    path: '/api/internal/builder/deploy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiInternalBuilderRevertRoute =
+  ApiInternalBuilderRevertRouteImport.update({
+    id: '/api/internal/builder/revert',
+    path: '/api/internal/builder/revert',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiInternalBuilderTellVoiceRoute =
+  ApiInternalBuilderTellVoiceRouteImport.update({
+    id: '/api/internal/builder/tell-voice',
+    path: '/api/internal/builder/tell-voice',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiSitesSiteIdCheckoutRoute = ApiSitesSiteIdCheckoutRouteImport.update({
+  id: '/api/sites/$siteId/checkout',
+  path: '/api/sites/$siteId/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSitesSiteIdEventsRoute = ApiSitesSiteIdEventsRouteImport.update({
+  id: '/api/sites/$siteId/events',
+  path: '/api/sites/$siteId/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSitesSiteIdOrdersRoute = ApiSitesSiteIdOrdersRouteImport.update({
+  id: '/api/sites/$siteId/orders',
+  path: '/api/sites/$siteId/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSitesSiteIdStateRoute = ApiSitesSiteIdStateRouteImport.update({
+  id: '/api/sites/$siteId/state',
+  path: '/api/sites/$siteId/state',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/live': typeof LiveRoute
+  '/dev/$siteId': typeof DevSiteIdRoute
+  '/orders/$token': typeof OrdersTokenRoute
+  '/s/$siteId': typeof SSiteIdRoute
+  '/u/$token': typeof UTokenRoute
+  '/api/dodo/webhook': typeof ApiDodoWebhookRoute
+  '/api/live/events': typeof ApiLiveEventsRoute
+  '/api/live/state': typeof ApiLiveStateRoute
+  '/api/orders/$token': typeof ApiOrdersTokenRoute
+  '/api/preview/$': typeof ApiPreviewSplatRoute
+  '/api/sms/incoming': typeof ApiSmsIncomingRoute
+  '/api/upload/$token': typeof ApiUploadTokenRoute
+  '/api/voice/incoming': typeof ApiVoiceIncomingRoute
+  '/api/dev/$siteId/tell': typeof ApiDevSiteIdTellRoute
+  '/api/internal/builder/create-project': typeof ApiInternalBuilderCreateProjectRoute
+  '/api/internal/builder/deploy': typeof ApiInternalBuilderDeployRoute
+  '/api/internal/builder/revert': typeof ApiInternalBuilderRevertRoute
+  '/api/internal/builder/tell-voice': typeof ApiInternalBuilderTellVoiceRoute
+  '/api/sites/$siteId/checkout': typeof ApiSitesSiteIdCheckoutRoute
+  '/api/sites/$siteId/events': typeof ApiSitesSiteIdEventsRoute
+  '/api/sites/$siteId/orders': typeof ApiSitesSiteIdOrdersRoute
+  '/api/sites/$siteId/state': typeof ApiSitesSiteIdStateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/live': typeof LiveRoute
+  '/dev/$siteId': typeof DevSiteIdRoute
+  '/orders/$token': typeof OrdersTokenRoute
+  '/s/$siteId': typeof SSiteIdRoute
+  '/u/$token': typeof UTokenRoute
+  '/api/dodo/webhook': typeof ApiDodoWebhookRoute
+  '/api/live/events': typeof ApiLiveEventsRoute
+  '/api/live/state': typeof ApiLiveStateRoute
+  '/api/orders/$token': typeof ApiOrdersTokenRoute
+  '/api/preview/$': typeof ApiPreviewSplatRoute
+  '/api/sms/incoming': typeof ApiSmsIncomingRoute
+  '/api/upload/$token': typeof ApiUploadTokenRoute
+  '/api/voice/incoming': typeof ApiVoiceIncomingRoute
+  '/api/dev/$siteId/tell': typeof ApiDevSiteIdTellRoute
+  '/api/internal/builder/create-project': typeof ApiInternalBuilderCreateProjectRoute
+  '/api/internal/builder/deploy': typeof ApiInternalBuilderDeployRoute
+  '/api/internal/builder/revert': typeof ApiInternalBuilderRevertRoute
+  '/api/internal/builder/tell-voice': typeof ApiInternalBuilderTellVoiceRoute
+  '/api/sites/$siteId/checkout': typeof ApiSitesSiteIdCheckoutRoute
+  '/api/sites/$siteId/events': typeof ApiSitesSiteIdEventsRoute
+  '/api/sites/$siteId/orders': typeof ApiSitesSiteIdOrdersRoute
+  '/api/sites/$siteId/state': typeof ApiSitesSiteIdStateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/live': typeof LiveRoute
+  '/dev/$siteId': typeof DevSiteIdRoute
+  '/orders/$token': typeof OrdersTokenRoute
+  '/s/$siteId': typeof SSiteIdRoute
+  '/u/$token': typeof UTokenRoute
+  '/api/dodo/webhook': typeof ApiDodoWebhookRoute
+  '/api/live/events': typeof ApiLiveEventsRoute
+  '/api/live/state': typeof ApiLiveStateRoute
+  '/api/orders/$token': typeof ApiOrdersTokenRoute
+  '/api/preview/$': typeof ApiPreviewSplatRoute
+  '/api/sms/incoming': typeof ApiSmsIncomingRoute
+  '/api/upload/$token': typeof ApiUploadTokenRoute
+  '/api/voice/incoming': typeof ApiVoiceIncomingRoute
+  '/api/dev/$siteId/tell': typeof ApiDevSiteIdTellRoute
+  '/api/internal/builder/create-project': typeof ApiInternalBuilderCreateProjectRoute
+  '/api/internal/builder/deploy': typeof ApiInternalBuilderDeployRoute
+  '/api/internal/builder/revert': typeof ApiInternalBuilderRevertRoute
+  '/api/internal/builder/tell-voice': typeof ApiInternalBuilderTellVoiceRoute
+  '/api/sites/$siteId/checkout': typeof ApiSitesSiteIdCheckoutRoute
+  '/api/sites/$siteId/events': typeof ApiSitesSiteIdEventsRoute
+  '/api/sites/$siteId/orders': typeof ApiSitesSiteIdOrdersRoute
+  '/api/sites/$siteId/state': typeof ApiSitesSiteIdStateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/live'
+    | '/dev/$siteId'
+    | '/orders/$token'
+    | '/s/$siteId'
+    | '/u/$token'
+    | '/api/dodo/webhook'
+    | '/api/live/events'
+    | '/api/live/state'
+    | '/api/orders/$token'
+    | '/api/preview/$'
+    | '/api/sms/incoming'
+    | '/api/upload/$token'
+    | '/api/voice/incoming'
+    | '/api/dev/$siteId/tell'
+    | '/api/internal/builder/create-project'
+    | '/api/internal/builder/deploy'
+    | '/api/internal/builder/revert'
+    | '/api/internal/builder/tell-voice'
+    | '/api/sites/$siteId/checkout'
+    | '/api/sites/$siteId/events'
+    | '/api/sites/$siteId/orders'
+    | '/api/sites/$siteId/state'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/live'
+    | '/dev/$siteId'
+    | '/orders/$token'
+    | '/s/$siteId'
+    | '/u/$token'
+    | '/api/dodo/webhook'
+    | '/api/live/events'
+    | '/api/live/state'
+    | '/api/orders/$token'
+    | '/api/preview/$'
+    | '/api/sms/incoming'
+    | '/api/upload/$token'
+    | '/api/voice/incoming'
+    | '/api/dev/$siteId/tell'
+    | '/api/internal/builder/create-project'
+    | '/api/internal/builder/deploy'
+    | '/api/internal/builder/revert'
+    | '/api/internal/builder/tell-voice'
+    | '/api/sites/$siteId/checkout'
+    | '/api/sites/$siteId/events'
+    | '/api/sites/$siteId/orders'
+    | '/api/sites/$siteId/state'
+  id:
+    | '__root__'
+    | '/'
+    | '/live'
+    | '/dev/$siteId'
+    | '/orders/$token'
+    | '/s/$siteId'
+    | '/u/$token'
+    | '/api/dodo/webhook'
+    | '/api/live/events'
+    | '/api/live/state'
+    | '/api/orders/$token'
+    | '/api/preview/$'
+    | '/api/sms/incoming'
+    | '/api/upload/$token'
+    | '/api/voice/incoming'
+    | '/api/dev/$siteId/tell'
+    | '/api/internal/builder/create-project'
+    | '/api/internal/builder/deploy'
+    | '/api/internal/builder/revert'
+    | '/api/internal/builder/tell-voice'
+    | '/api/sites/$siteId/checkout'
+    | '/api/sites/$siteId/events'
+    | '/api/sites/$siteId/orders'
+    | '/api/sites/$siteId/state'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LiveRoute: typeof LiveRoute
+  DevSiteIdRoute: typeof DevSiteIdRoute
+  OrdersTokenRoute: typeof OrdersTokenRoute
+  SSiteIdRoute: typeof SSiteIdRoute
+  UTokenRoute: typeof UTokenRoute
+  ApiDodoWebhookRoute: typeof ApiDodoWebhookRoute
+  ApiLiveEventsRoute: typeof ApiLiveEventsRoute
+  ApiLiveStateRoute: typeof ApiLiveStateRoute
+  ApiOrdersTokenRoute: typeof ApiOrdersTokenRoute
+  ApiPreviewSplatRoute: typeof ApiPreviewSplatRoute
+  ApiSmsIncomingRoute: typeof ApiSmsIncomingRoute
+  ApiUploadTokenRoute: typeof ApiUploadTokenRoute
+  ApiVoiceIncomingRoute: typeof ApiVoiceIncomingRoute
+  ApiDevSiteIdTellRoute: typeof ApiDevSiteIdTellRoute
+  ApiInternalBuilderCreateProjectRoute: typeof ApiInternalBuilderCreateProjectRoute
+  ApiInternalBuilderDeployRoute: typeof ApiInternalBuilderDeployRoute
+  ApiInternalBuilderRevertRoute: typeof ApiInternalBuilderRevertRoute
+  ApiInternalBuilderTellVoiceRoute: typeof ApiInternalBuilderTellVoiceRoute
+  ApiSitesSiteIdCheckoutRoute: typeof ApiSitesSiteIdCheckoutRoute
+  ApiSitesSiteIdEventsRoute: typeof ApiSitesSiteIdEventsRoute
+  ApiSitesSiteIdOrdersRoute: typeof ApiSitesSiteIdOrdersRoute
+  ApiSitesSiteIdStateRoute: typeof ApiSitesSiteIdStateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,12 +342,197 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/live': {
+      id: '/live'
+      path: '/live'
+      fullPath: '/live'
+      preLoaderRoute: typeof LiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/$siteId': {
+      id: '/dev/$siteId'
+      path: '/dev/$siteId'
+      fullPath: '/dev/$siteId'
+      preLoaderRoute: typeof DevSiteIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders/$token': {
+      id: '/orders/$token'
+      path: '/orders/$token'
+      fullPath: '/orders/$token'
+      preLoaderRoute: typeof OrdersTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$siteId': {
+      id: '/s/$siteId'
+      path: '/s/$siteId'
+      fullPath: '/s/$siteId'
+      preLoaderRoute: typeof SSiteIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/u/$token': {
+      id: '/u/$token'
+      path: '/u/$token'
+      fullPath: '/u/$token'
+      preLoaderRoute: typeof UTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dodo/webhook': {
+      id: '/api/dodo/webhook'
+      path: '/api/dodo/webhook'
+      fullPath: '/api/dodo/webhook'
+      preLoaderRoute: typeof ApiDodoWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/live/events': {
+      id: '/api/live/events'
+      path: '/api/live/events'
+      fullPath: '/api/live/events'
+      preLoaderRoute: typeof ApiLiveEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/live/state': {
+      id: '/api/live/state'
+      path: '/api/live/state'
+      fullPath: '/api/live/state'
+      preLoaderRoute: typeof ApiLiveStateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/orders/$token': {
+      id: '/api/orders/$token'
+      path: '/api/orders/$token'
+      fullPath: '/api/orders/$token'
+      preLoaderRoute: typeof ApiOrdersTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/preview/$': {
+      id: '/api/preview/$'
+      path: '/api/preview/$'
+      fullPath: '/api/preview/$'
+      preLoaderRoute: typeof ApiPreviewSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sms/incoming': {
+      id: '/api/sms/incoming'
+      path: '/api/sms/incoming'
+      fullPath: '/api/sms/incoming'
+      preLoaderRoute: typeof ApiSmsIncomingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/upload/$token': {
+      id: '/api/upload/$token'
+      path: '/api/upload/$token'
+      fullPath: '/api/upload/$token'
+      preLoaderRoute: typeof ApiUploadTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/voice/incoming': {
+      id: '/api/voice/incoming'
+      path: '/api/voice/incoming'
+      fullPath: '/api/voice/incoming'
+      preLoaderRoute: typeof ApiVoiceIncomingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/dev/$siteId/tell': {
+      id: '/api/dev/$siteId/tell'
+      path: '/api/dev/$siteId/tell'
+      fullPath: '/api/dev/$siteId/tell'
+      preLoaderRoute: typeof ApiDevSiteIdTellRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/builder/create-project': {
+      id: '/api/internal/builder/create-project'
+      path: '/api/internal/builder/create-project'
+      fullPath: '/api/internal/builder/create-project'
+      preLoaderRoute: typeof ApiInternalBuilderCreateProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/builder/deploy': {
+      id: '/api/internal/builder/deploy'
+      path: '/api/internal/builder/deploy'
+      fullPath: '/api/internal/builder/deploy'
+      preLoaderRoute: typeof ApiInternalBuilderDeployRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/builder/revert': {
+      id: '/api/internal/builder/revert'
+      path: '/api/internal/builder/revert'
+      fullPath: '/api/internal/builder/revert'
+      preLoaderRoute: typeof ApiInternalBuilderRevertRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/builder/tell-voice': {
+      id: '/api/internal/builder/tell-voice'
+      path: '/api/internal/builder/tell-voice'
+      fullPath: '/api/internal/builder/tell-voice'
+      preLoaderRoute: typeof ApiInternalBuilderTellVoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sites/$siteId/checkout': {
+      id: '/api/sites/$siteId/checkout'
+      path: '/api/sites/$siteId/checkout'
+      fullPath: '/api/sites/$siteId/checkout'
+      preLoaderRoute: typeof ApiSitesSiteIdCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sites/$siteId/events': {
+      id: '/api/sites/$siteId/events'
+      path: '/api/sites/$siteId/events'
+      fullPath: '/api/sites/$siteId/events'
+      preLoaderRoute: typeof ApiSitesSiteIdEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sites/$siteId/orders': {
+      id: '/api/sites/$siteId/orders'
+      path: '/api/sites/$siteId/orders'
+      fullPath: '/api/sites/$siteId/orders'
+      preLoaderRoute: typeof ApiSitesSiteIdOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/sites/$siteId/state': {
+      id: '/api/sites/$siteId/state'
+      path: '/api/sites/$siteId/state'
+      fullPath: '/api/sites/$siteId/state'
+      preLoaderRoute: typeof ApiSitesSiteIdStateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LiveRoute: LiveRoute,
+  DevSiteIdRoute: DevSiteIdRoute,
+  OrdersTokenRoute: OrdersTokenRoute,
+  SSiteIdRoute: SSiteIdRoute,
+  UTokenRoute: UTokenRoute,
+  ApiDodoWebhookRoute: ApiDodoWebhookRoute,
+  ApiLiveEventsRoute: ApiLiveEventsRoute,
+  ApiLiveStateRoute: ApiLiveStateRoute,
+  ApiOrdersTokenRoute: ApiOrdersTokenRoute,
+  ApiPreviewSplatRoute: ApiPreviewSplatRoute,
+  ApiSmsIncomingRoute: ApiSmsIncomingRoute,
+  ApiUploadTokenRoute: ApiUploadTokenRoute,
+  ApiVoiceIncomingRoute: ApiVoiceIncomingRoute,
+  ApiDevSiteIdTellRoute: ApiDevSiteIdTellRoute,
+  ApiInternalBuilderCreateProjectRoute: ApiInternalBuilderCreateProjectRoute,
+  ApiInternalBuilderDeployRoute: ApiInternalBuilderDeployRoute,
+  ApiInternalBuilderRevertRoute: ApiInternalBuilderRevertRoute,
+  ApiInternalBuilderTellVoiceRoute: ApiInternalBuilderTellVoiceRoute,
+  ApiSitesSiteIdCheckoutRoute: ApiSitesSiteIdCheckoutRoute,
+  ApiSitesSiteIdEventsRoute: ApiSitesSiteIdEventsRoute,
+  ApiSitesSiteIdOrdersRoute: ApiSitesSiteIdOrdersRoute,
+  ApiSitesSiteIdStateRoute: ApiSitesSiteIdStateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

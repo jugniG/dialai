@@ -1,0 +1,38 @@
+[
+  {
+    "id": "morning-bun",
+    "name": "Morning bun",
+    "price": 550,
+    "description": "Laminated, cinnamon, a little orange zest."
+  },
+  {
+    "id": "signature-cake",
+    "name": "Signature cake",
+    "price": 4800,
+    "description": "Brown butter, vanilla bean, crème fraîche."
+  },
+  {
+    "id": "box-of-six",
+    "name": "Box of six",
+    "price": 1800,
+    "description": "A mixed box of whatever came out best."
+  },
+  {
+    "id": "country-loaf",
+    "name": "Country loaf",
+    "price": 900,
+    "description": "Long-fermented sourdough with a dark crust."
+  },
+  {
+    "id": "chocolate-tart",
+    "name": "Chocolate tart",
+    "price": 700,
+    "description": "Dark chocolate, sea salt, rye crust."
+  },
+  {
+    "id": "filter-coffee",
+    "name": "Filter coffee",
+    "price": 400,
+    "description": "Rotating single origin, brewed to order."
+  }
+]
