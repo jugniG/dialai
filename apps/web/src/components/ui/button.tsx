@@ -5,16 +5,16 @@ import { cn } from '#/lib/utils'
 import { RiLoader4Line } from 'react-icons/ri'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        primary: 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm',
+        primary: 'bg-ink text-paper hover:bg-ink-hover',
         secondary:
-          'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 shadow-sm',
-        danger: 'bg-red-600 text-white hover:bg-red-700 shadow-sm',
-        ghost: 'hover:bg-gray-100 text-gray-700',
-        link: 'text-indigo-600 underline-offset-4 hover:underline',
+          'bg-sheet text-ink ring-1 ring-inset ring-rule hover:ring-ink',
+        danger: 'bg-signal text-sheet hover:bg-signal/90',
+        ghost: 'text-ink hover:bg-sheet',
+        link: 'text-ink underline decoration-rule underline-offset-4 hover:decoration-ink',
       },
       size: {
         default: 'h-10 px-4 py-2',

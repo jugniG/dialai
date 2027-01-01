@@ -1,0 +1,12 @@
+[
+  {
+    "surface": "landing (/)",
+    "macrostructure": "long-scroll-narrative: the page follows one example call",
+    "nav": "wordmark + one text link + phone number",
+    "hero": "split: headline + phone-number CTA / finished sample site with a transcript annotation",
+    "sections": ["struck-through checklist (problem)", "timestamped call timeline with SMS artifacts (how it works)", "ruled price list (offer)"],
+    "footer": "ink closing block with the phone number at display scale + legal details",
+    "critique": "ShowTell 4 · Phil 4 · Hier 4 · Spec 5 · Restr 4 · Var n/a (first logged build)",
+    "decision": "pending-review"
+  }
+]

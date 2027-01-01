@@ -1,9 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { ChevronUp, ExternalLink, PhoneCall, RotateCw } from 'lucide-react'
 import type { SiteEvent, SiteStatus } from '@dialsite/shared'
+import { BrandMark, telHref } from '#/components/brand'
 import { EventFeed } from '#/components/event-feed'
 import { SiteStatusPill } from '#/components/site-status'
 import { env } from '#/env'
+import { cn } from '#/lib/utils'
 
 export const Route = createFileRoute('/s/$siteId')({
   component: ViewerPage,
@@ -19,7 +22,9 @@ type SiteState = {
 }
 
 const phone = env.VITE_DEMO_PHONE_NUMBER
-const telHref = `tel:${phone.replace(/[^\d+]/g, '')}`
+const callHref = telHref(phone)
+const feedEmpty =
+  'Waiting for the first update. Keep talking, Maya is listening.'
 
 function ViewerPage() {
   const { siteId } = Route.useParams()
@@ -28,6 +33,7 @@ function ViewerPage() {
   const [events, setEvents] = useState<SiteEvent[]>([])
   const [frameKey, setFrameKey] = useState(0)
   const [paidNote, setPaidNote] = useState(false)
+  const [feedOpen, setFeedOpen] = useState(false)
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const loadSite = useCallback(async () => {
@@ -97,19 +103,20 @@ function ViewerPage() {
 
   if (missing) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f6f2ea] px-6">
-        <div className="max-w-sm text-center">
-          <p className="text-sm tracking-[0.2em] text-neutral-500 uppercase">
-            DialSite
-          </p>
-          <h1 className="mt-3 text-2xl font-medium">This link is not active.</h1>
-          <p className="mt-2 text-sm text-neutral-600">
-            Call {phone} and we will send you a fresh one.
+      <main className="grid min-h-dvh place-items-center bg-paper px-6 text-ink">
+        <div className="max-w-sm">
+          <BrandMark className="size-8" />
+          <h1 className="mt-6 text-2xl font-semibold tracking-tight">
+            This link isn’t active any more.
+          </h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-graphite">
+            Call {phone} and Maya will text you a fresh one.
           </p>
           <a
-            href={telHref}
-            className="mt-6 inline-flex h-11 items-center rounded-full bg-[#191814] px-5 text-sm font-medium text-white"
+            href={callHref}
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-md bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-ink-hover"
           >
+            <PhoneCall className="size-4" aria-hidden="true" />
             Call {phone}
           </a>
         </div>
@@ -117,116 +124,139 @@ function ViewerPage() {
     )
   }
 
+  const latest = events.at(-1)
+  const frameSrc = site ? `${site.previewUrl}?v=${frameKey}` : null
+
   return (
-    <div className="min-h-screen bg-[#f6f2ea] text-[#191814]">
-      <header className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
-        <div className="flex items-center gap-3">
-          <span className="grid size-7 place-items-center rounded-full bg-[#191814] text-[11px] font-bold text-[#f6f2ea]">
-            D
+    <div className="flex h-dvh flex-col bg-paper text-ink">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-rule px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BrandMark className="size-5" />
+          <span className="hidden text-sm font-bold tracking-tight sm:inline">
+            DialSite
           </span>
-          <span className="text-sm font-semibold tracking-tight">DialSite</span>
-          <span className="text-neutral-300">/</span>
-          <span className="max-w-[12rem] truncate text-sm text-neutral-500">
-            {site?.slug ?? 'your site'}
+          <span className="hidden text-rule sm:inline" aria-hidden="true">
+            /
           </span>
+          <span className="truncate text-sm">{site?.slug ?? 'Your site'}</span>
           {site && <SiteStatusPill status={site.status} />}
         </div>
-        <div className="flex items-center gap-2">
-          {site && (
-            <a
-              href={`${site.previewUrl}?v=${frameKey}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center rounded-full border border-[#191814]/15 px-4 text-xs font-medium transition hover:border-[#191814]/40"
-            >
-              Open preview
-            </a>
-          )}
-          <a
-            href={telHref}
-            className="inline-flex h-9 items-center gap-2 rounded-full bg-[#191814] px-4 text-xs font-medium text-[#f6f2ea]"
-          >
-            Call again
-          </a>
-        </div>
+        <a
+          href={callHref}
+          className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md bg-ink px-3.5 text-[13px] font-medium whitespace-nowrap text-paper transition-colors hover:bg-ink-hover"
+        >
+          <PhoneCall className="size-3.5" aria-hidden="true" />
+          Call Maya
+        </a>
       </header>
 
       {paidNote && (
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-            Payment received. Maya is finalizing your site and will text you the
-            live link.
-          </div>
-        </div>
+        <p className="flex shrink-0 items-center gap-2 border-b border-rule bg-sheet px-4 py-2.5 text-sm sm:px-6">
+          <span className="size-2 rounded-full bg-go" aria-hidden="true" />
+          Payment received. Maya is finishing your site and will text you the
+          live link.
+        </p>
       )}
 
-      <main className="mx-auto grid max-w-7xl gap-6 px-5 pb-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="overflow-hidden rounded-2xl border border-[#191814]/10 bg-white shadow-[0_30px_80px_-50px_rgba(25,24,20,0.5)]">
-          <div className="flex items-center gap-2 border-b border-neutral-100 bg-[#fbfaf7] px-4 py-3">
-            <span className="size-2.5 rounded-full bg-[#e9c46a]" />
-            <span className="size-2.5 rounded-full bg-neutral-200" />
-            <span className="size-2.5 rounded-full bg-neutral-200" />
-            <div className="ml-3 flex-1 truncate rounded-md bg-white px-3 py-1.5 text-[11px] text-neutral-400 ring-1 ring-neutral-200">
+      <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <section
+          aria-label="Site preview"
+          className="flex min-h-0 flex-col pb-14 lg:pb-0"
+        >
+          <div className="flex h-10 shrink-0 items-center gap-2 border-b border-rule px-4 sm:px-6">
+            <p className="min-w-0 flex-1 truncate font-mono text-[11px] text-graphite">
               {site?.previewUrl ?? 'Loading preview…'}
-            </div>
+            </p>
             <button
               type="button"
               onClick={() => setFrameKey((key) => key + 1)}
-              className="rounded-md px-2 py-1 text-[11px] font-medium text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
+              disabled={!site}
+              className="inline-flex size-8 items-center justify-center rounded-md text-graphite transition-colors hover:bg-sheet hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+              aria-label="Reload preview"
             >
-              Refresh
+              <RotateCw className="size-3.5" aria-hidden="true" />
             </button>
+            {frameSrc && (
+              <a
+                href={frameSrc}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex size-8 items-center justify-center rounded-md text-graphite transition-colors hover:bg-sheet hover:text-ink"
+                aria-label="Open preview in a new tab"
+              >
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+              </a>
+            )}
           </div>
 
-          {site ? (
+          {frameSrc ? (
             <iframe
               key={frameKey}
               title="Your site preview"
-              src={`${site.previewUrl}?v=${frameKey}`}
-              className="h-[68vh] min-h-[420px] w-full bg-white lg:h-[76vh]"
+              src={frameSrc}
+              className="min-h-0 w-full flex-1 bg-white"
               sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             />
           ) : (
-            <div className="grid h-[68vh] min-h-[420px] place-items-center bg-white lg:h-[76vh]">
-              <div className="flex items-center gap-2 text-sm text-neutral-400">
-                <span className="size-3 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-800" />
-                Loading your preview…
+            <div className="grid flex-1 place-items-center bg-sheet">
+              <div className="w-64 space-y-3" aria-label="Loading preview">
+                <div className="h-3 w-2/3 animate-pulse rounded-sm bg-rule" />
+                <div className="h-24 animate-pulse rounded-sm bg-rule/70" />
+                <div className="h-3 w-1/2 animate-pulse rounded-sm bg-rule" />
               </div>
             </div>
           )}
         </section>
 
-        <aside className="flex min-h-0 flex-col rounded-2xl border border-[#191814]/10 bg-[#fffdf8] p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold tracking-tight">
-              What Maya is doing
-            </h2>
-            <span className="flex items-center gap-1.5 text-[11px] text-neutral-400">
-              <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
-              Live
-            </span>
-          </div>
-          <p className="mt-1 text-[11px] leading-relaxed text-neutral-400">
-            Updates appear here as your site is built, edited and paid for.
-          </p>
-
-          <div className="mt-5 min-h-0 flex-1 overflow-y-auto pr-1 lg:max-h-[63vh]">
-            <EventFeed
-              events={events}
-              empty="Waiting for the first update. Keep talking — Maya is listening."
+        <aside
+          aria-label="What Maya is doing"
+          className={cn(
+            'fixed inset-x-0 bottom-0 z-20 flex flex-col border-t border-rule bg-sheet shadow-[0_-16px_40px_-28px_rgb(27_26_23/0.4)] lg:static lg:z-auto lg:border-t-0 lg:border-l lg:shadow-none',
+            feedOpen ? 'max-h-[60dvh]' : 'max-h-14',
+            'lg:max-h-none',
+          )}
+        >
+          <button
+            type="button"
+            onClick={() => setFeedOpen((open) => !open)}
+            aria-expanded={feedOpen}
+            className="flex h-14 shrink-0 items-center gap-3 px-4 text-left lg:pointer-events-none lg:px-5"
+          >
+            <span
+              className="size-2 shrink-0 animate-blink rounded-full bg-signal"
+              aria-hidden="true"
             />
-          </div>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold">
+                What Maya is doing
+              </span>
+              <span className="block truncate text-xs text-graphite lg:hidden">
+                {latest?.message ?? 'Listening for your first request'}
+              </span>
+            </span>
+            <ChevronUp
+              className={cn(
+                'size-4 text-graphite transition-transform duration-200 ease-out-quart lg:hidden',
+                feedOpen && 'rotate-180',
+              )}
+              aria-hidden="true"
+            />
+          </button>
 
-          <div className="mt-5 rounded-xl bg-[#f6f2ea] px-3.5 py-3 text-[11px] leading-relaxed text-[#6b6455]">
-            Links are texted to your phone. Keep this tab open to watch the
-            build.
+          <div
+            className={cn(
+              'min-h-0 flex-1 overflow-y-auto px-4 pb-5 lg:block lg:px-5',
+              feedOpen ? 'block' : 'hidden',
+            )}
+          >
+            <EventFeed events={events} empty={feedEmpty} />
+            <p className="mt-8 border-t border-rule pt-4 text-xs leading-relaxed text-graphite">
+              Links arrive by text. The small banner on your site stays until
+              it’s paid for and live.
+            </p>
           </div>
         </aside>
-      </main>
-
-      <footer className="mx-auto max-w-7xl px-5 pb-8 text-[11px] text-neutral-400 sm:px-8">
-        Your prototype keeps a small banner until it is paid for and live.
-      </footer>
+      </div>
     </div>
   )
 }

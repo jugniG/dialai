@@ -1,9 +1,11 @@
 import {
   HeadContent,
+  Link,
   Scripts,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
 
+import { BrandMark } from '#/components/brand'
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
@@ -13,11 +15,7 @@ interface MyRouterContext {
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
-  notFoundComponent: () => (
-    <div className="flex h-screen items-center justify-center font-sans text-lg text-gray-600">
-      Page Not Found
-    </div>
-  ),
+  notFoundComponent: NotFound,
   head: () => ({
     meta: [
       {
@@ -48,12 +46,13 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap',
       },
       {
         rel: 'stylesheet',
         href: appCss,
       },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
     ],
   }),
   shellComponent: RootDocument,
@@ -70,5 +69,29 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Scripts />
       </body>
     </html>
+  )
+}
+
+function NotFound() {
+  return (
+    <main className="grid min-h-dvh place-items-center bg-paper px-6 text-ink">
+      <div className="max-w-sm">
+        <BrandMark className="size-8" />
+        <p className="mt-6 font-mono text-xs text-graphite">404</p>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+          Nothing on this line.
+        </h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-graphite">
+          The link may be old or mistyped. Links we text you are the ones that
+          work.
+        </p>
+        <Link
+          to="/"
+          className="mt-6 inline-flex h-11 items-center rounded-md bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-ink-hover"
+        >
+          Go to the home page
+        </Link>
+      </div>
+    </main>
   )
 }

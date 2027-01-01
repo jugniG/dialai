@@ -2,16 +2,16 @@ import type { SiteEvent } from '@dialsite/shared'
 import { useEffect, useRef } from 'react'
 import { cn } from '#/lib/utils'
 
-const TONE: Record<SiteEvent['kind'], string> = {
-  status: 'bg-neutral-400',
-  builder: 'bg-neutral-900',
-  tool: 'bg-neutral-300',
-  upload: 'bg-violet-500',
-  payment: 'bg-sky-500',
-  order: 'bg-emerald-500',
-  deploy: 'bg-emerald-600',
-  error: 'bg-red-500',
-  voice: 'bg-neutral-300',
+const DOT: Record<SiteEvent['kind'], string> = {
+  status: 'border-graphite',
+  builder: 'border-ink bg-ink',
+  tool: 'border-rule',
+  upload: 'border-ink',
+  payment: 'border-go bg-go',
+  order: 'border-go bg-go',
+  deploy: 'border-go bg-go',
+  error: 'border-signal bg-signal',
+  voice: 'border-rule',
 }
 
 function timeOf(at: string): string {
@@ -30,7 +30,7 @@ export function EventFeed({
   empty: string
   className?: string
 }) {
-  const bottom = useRef<HTMLDivElement>(null)
+  const bottom = useRef<HTMLLIElement>(null)
 
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: 'end' })
@@ -38,41 +38,54 @@ export function EventFeed({
 
   if (events.length === 0) {
     return (
-      <p className={cn('px-1 py-6 text-sm text-neutral-500', className)}>
-        {empty}
-      </p>
+      <div className={cn('flex gap-3 py-2', className)}>
+        <span
+          aria-hidden="true"
+          className="mt-1.5 size-2 shrink-0 animate-blink rounded-full bg-signal"
+        />
+        <p className="text-sm leading-relaxed text-graphite">{empty}</p>
+      </div>
     )
   }
 
   return (
-    <ol className={cn('space-y-4', className)}>
+    <ol className={cn('relative', className)}>
+      <span
+        aria-hidden="true"
+        className="absolute top-2 bottom-2 left-[3.5px] w-px bg-rule"
+      />
       {events.map((event) => (
-        <li key={event.id} className="flex gap-3 text-sm">
+        <li
+          key={event.id}
+          className="relative flex animate-rise gap-3 pb-4 text-sm last:pb-0"
+        >
           <span
+            aria-hidden="true"
             className={cn(
-              'mt-1.5 size-1.5 shrink-0 rounded-full',
-              TONE[event.kind],
+              'mt-1.5 size-2 shrink-0 rounded-full border-[1.5px] bg-sheet',
+              DOT[event.kind],
             )}
           />
           <div className="min-w-0">
             <p
               className={cn(
-                'leading-snug',
-                event.kind === 'builder'
-                  ? 'font-medium text-neutral-900'
-                  : 'text-neutral-600',
-                event.kind === 'error' && 'text-red-700',
+                'leading-snug break-words',
+                event.kind === 'builder' ? 'text-ink' : 'text-graphite',
+                event.kind === 'error' && 'text-signal',
               )}
             >
               {event.message}
             </p>
-            <p className="mt-0.5 text-[11px] text-neutral-400">
+            <time
+              dateTime={event.at}
+              className="mt-0.5 block font-mono text-[10px] text-graphite"
+            >
               {timeOf(event.at)}
-            </p>
+            </time>
           </div>
         </li>
       ))}
-      <div ref={bottom} />
+      <li ref={bottom} aria-hidden="true" />
     </ol>
   )
 }

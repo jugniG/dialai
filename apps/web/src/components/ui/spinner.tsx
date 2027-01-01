@@ -3,8 +3,6 @@ import { cn } from '#/lib/utils'
 
 export function Spinner({ className }: { className?: string }) {
   return (
-    <RiLoader4Line
-      className={cn('animate-spin text-xl text-indigo-600', className)}
-    />
+    <RiLoader4Line className={cn('animate-spin text-xl text-ink', className)} />
   )
 }

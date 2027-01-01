@@ -1,14 +1,17 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import { ArrowUpRight, PhoneCall } from 'lucide-react'
 import type { LiveCall } from '#/server/voice/types'
+import { BrandMark, telHref } from '#/components/brand'
 import { env } from '#/env'
+import { cn } from '#/lib/utils'
 
 export const Route = createFileRoute('/live')({
   component: LivePage,
 })
 
 const phone = env.VITE_DEMO_PHONE_NUMBER
-const telHref = `tel:${phone.replace(/[^\d+]/g, '')}`
+const callHref = telHref(phone)
 
 function elapsed(startedAt: string, now: number): string {
   const seconds = Math.max(
@@ -47,8 +50,8 @@ function LivePage() {
         const payload = JSON.parse(message.data) as { calls: LiveCall[] }
         setCalls(payload.calls)
         setLoaded(true)
-      } catch {
-        // Ignore malformed frames.
+      } catch (error) {
+        console.error('[live] malformed frame:', error)
       }
     }
     return () => {
@@ -58,169 +61,188 @@ function LivePage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#11120f] text-[#f4f1e8]">
-      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
-        <div className="flex items-center gap-3">
-          <span className="grid size-7 place-items-center rounded-full bg-[#f4f1e8] text-[11px] font-bold text-[#11120f]">
-            D
-          </span>
-          <span className="text-sm font-semibold tracking-tight">DialSite</span>
-          <span className="rounded-full bg-[#f4f1e8]/10 px-2.5 py-1 text-[10px] font-medium tracking-widest text-[#c9c4b4] uppercase">
-            Live control room
-          </span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-2 text-[11px] text-[#8d897a]">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#e9c46a] opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-[#e9c46a]" />
+    <div className="dark min-h-dvh bg-night text-chalk">
+      <header className="border-b border-chalk/10">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
+          <Link to="/" className="flex items-center gap-2.5">
+            <BrandMark className="size-5 text-chalk" />
+            <span className="text-sm font-bold tracking-tight">DialSite</span>
+            <span className="text-chalk/25" aria-hidden="true">
+              /
             </span>
-            Read-only
-          </span>
+            <span className="text-sm text-ash">Control room</span>
+          </Link>
           <a
-            href={telHref}
-            className="inline-flex h-9 items-center rounded-full bg-[#f4f1e8] px-4 text-xs font-semibold text-[#11120f]"
+            href={callHref}
+            className="inline-flex h-9 items-center gap-2 rounded-md bg-chalk px-3.5 font-mono text-xs whitespace-nowrap text-night transition-colors hover:bg-chalk/85"
           >
-            Call {phone}
+            <PhoneCall className="size-3.5" aria-hidden="true" />
+            {phone}
           </a>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
+      <main className="mx-auto max-w-6xl px-5 pt-12 pb-16 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-[11px] tracking-[0.22em] text-[#8d897a] uppercase">
-              On the line
+            <p className="flex items-center gap-2 font-mono text-xs text-ash">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'size-2 rounded-full',
+                  calls.length > 0 ? 'animate-blink bg-flare' : 'bg-ash/50',
+                )}
+              />
+              {calls.length === 1
+                ? '1 call on the line'
+                : `${calls.length} calls on the line`}
             </p>
-            <h1 className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">
+            <h1 className="mt-3 text-[clamp(2rem,4vw,3rem)] leading-[1.05] font-semibold tracking-[-0.03em]">
               The agency, working.
             </h1>
           </div>
-          <p className="max-w-sm text-xs leading-relaxed text-[#8d897a]">
-            Transcripts appear after each turn. Phone numbers are masked. Maya
-            never shows file names, tools or anything from the build.
+          <p className="max-w-sm text-sm leading-relaxed text-ash">
+            Read-only. Transcripts update after each turn and phone numbers show
+            only the last four digits.
           </p>
         </div>
 
         {!loaded && (
-          <div className="mt-10 flex items-center gap-2 text-sm text-[#8d897a]">
-            <span className="size-3 animate-spin rounded-full border-2 border-white/20 border-t-[#e9c46a]" />
-            Connecting…
+          <div
+            aria-label="Connecting"
+            className="mt-10 grid gap-5 lg:grid-cols-2"
+          >
+            {[0, 1].map((panel) => (
+              <div
+                key={panel}
+                className="h-72 animate-pulse rounded-lg bg-night-raised ring-1 ring-chalk/10"
+              />
+            ))}
           </div>
         )}
 
         {loaded && calls.length === 0 && (
-          <div className="mt-14 grid place-items-center rounded-3xl border border-dashed border-white/15 px-6 py-20 text-center">
-            <p className="text-xs tracking-[0.2em] text-[#8d897a] uppercase">
-              The phone is quiet
+          <div className="mt-10 rounded-lg px-6 py-16 ring-1 ring-chalk/10 sm:px-10">
+            <p className="max-w-md text-2xl font-semibold tracking-tight">
+              The phone is quiet.
             </p>
-            <h2 className="mt-3 text-2xl font-medium">
-              No calls are happening right now.
-            </h2>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#8d897a]">
-              Call the number and this screen will show the conversation, the
-              build steps and the first-token latency as they happen.
+            <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ash">
+              Call the number and this screen shows the conversation,
+              first-token latency, the build and every text sent, as it happens.
             </p>
+            <a
+              href={callHref}
+              className="mt-8 inline-block text-[clamp(2rem,5vw,3.5rem)] leading-none font-bold whitespace-nowrap tabular-nums decoration-flare decoration-2 underline-offset-8 stretch-condensed hover:underline"
+            >
+              {phone}
+            </a>
           </div>
         )}
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-2">
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
           {calls.map((call) => (
-            <article
-              key={call.callSid}
-              className="overflow-hidden rounded-2xl border border-white/10 bg-[#181a15]"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
-                <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-2 text-sm font-medium">
-                    <span
-                      className={
-                        call.speaking
-                          ? 'size-2 rounded-full bg-[#e9c46a]'
-                          : 'size-2 rounded-full bg-[#6f9c69]'
-                      }
-                    />
-                    {call.phoneMasked}
-                  </span>
-                  <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] tracking-wider text-[#c9c4b4] uppercase">
-                    {call.siteKind ?? 'scoping'}
-                  </span>
-                  <span className="text-[10px] tracking-wider text-[#8d897a] uppercase">
-                    {call.siteStatus}
-                  </span>
-                </div>
-                <div className="flex items-center gap-4 text-[11px] text-[#8d897a]">
-                  <span className="font-mono">{elapsed(call.startedAt, now)}</span>
-                  <Link
-                    to="/s/$siteId"
-                    params={{ siteId: call.siteId }}
-                    className="text-[#e9c46a] underline-offset-4 hover:underline"
-                  >
-                    Preview
-                  </Link>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 divide-x divide-white/10 border-b border-white/10 text-center">
-                <div className="px-3 py-3">
-                  <p className="text-[10px] tracking-wider text-[#8d897a] uppercase">
-                    First token
-                  </p>
-                  <p className="mt-1 font-mono text-sm">
-                    {call.firstTokenMs === null
-                      ? '—'
-                      : `${call.firstTokenMs} ms`}
-                  </p>
-                </div>
-                <div className="px-3 py-3">
-                  <p className="text-[10px] tracking-wider text-[#8d897a] uppercase">
-                    Building
-                  </p>
-                  <p className="mt-1 font-mono text-sm">
-                    {call.builderRunning ? 'yes' : 'waiting'}
-                  </p>
-                </div>
-                <div className="px-3 py-3">
-                  <p className="text-[10px] tracking-wider text-[#8d897a] uppercase">
-                    Texts sent
-                  </p>
-                  <p className="mt-1 font-mono text-sm">{call.textsSent}</p>
-                </div>
-              </div>
-
-              <div className="max-h-80 space-y-3 overflow-y-auto px-5 py-4">
-                {call.transcript.length === 0 && (
-                  <p className="text-xs text-[#8d897a]">
-                    Listening for the first turn…
-                  </p>
-                )}
-                {call.transcript.slice(-12).map((line, index) => (
-                  <div
-                    key={`${line.at}-${index}`}
-                    className={
-                      line.role === 'caller'
-                        ? 'text-[#f4f1e8]/80'
-                        : 'text-[#e9c46a]'
-                    }
-                  >
-                    <p className="text-[10px] tracking-wider text-[#8d897a] uppercase">
-                      {line.role === 'caller' ? 'Caller' : 'Maya'}
-                    </p>
-                    <p className="mt-0.5 text-sm leading-relaxed">{line.text}</p>
-                  </div>
-                ))}
-              </div>
-            </article>
+            <CallPanel key={call.callSid} call={call} now={now} />
           ))}
         </div>
 
-        <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-[11px] text-[#8d897a]">
+        <footer className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-chalk/10 pt-5 font-mono text-[11px] text-ash">
           <span>One assistant on the call. One builder behind it.</span>
-          <Link to="/" className="underline-offset-4 hover:underline">
-            Back to DialSite
+          <Link to="/" className="transition-colors hover:text-chalk">
+            dialsite home
           </Link>
         </footer>
       </main>
     </div>
+  )
+}
+
+function CallPanel({ call, now }: { call: LiveCall; now: number }) {
+  const metrics = [
+    {
+      label: 'First token',
+      reading: call.firstTokenMs === null ? '–' : `${call.firstTokenMs} ms`,
+    },
+    { label: 'Builder', reading: call.builderRunning ? 'working' : 'idle' },
+    { label: 'Texts sent', reading: String(call.textsSent) },
+  ]
+
+  return (
+    <article className="flex animate-rise flex-col overflow-hidden rounded-lg bg-night-raised ring-1 ring-chalk/10">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <span
+            aria-label={call.speaking ? 'Maya is speaking' : 'Listening'}
+            className={cn(
+              'size-2 shrink-0 rounded-full',
+              call.speaking ? 'animate-blink bg-flare' : 'bg-go',
+            )}
+          />
+          <span className="font-mono text-sm">{call.phoneMasked}</span>
+          <span className="truncate text-sm text-ash">
+            {call.siteSlug || 'new site'}
+          </span>
+        </div>
+        <div className="flex items-center gap-4">
+          <span className="font-mono text-sm tabular-nums">
+            {elapsed(call.startedAt, now)}
+          </span>
+          <Link
+            to="/s/$siteId"
+            params={{ siteId: call.siteId }}
+            className="inline-flex items-center gap-1 text-xs text-ash transition-colors hover:text-chalk"
+          >
+            Viewer
+            <ArrowUpRight className="size-3" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+
+      <dl className="grid grid-cols-3 border-y border-chalk/10">
+        {metrics.map((metric) => (
+          <div
+            key={metric.label}
+            className="border-r border-chalk/10 px-5 py-3 last:border-r-0"
+          >
+            <dt className="text-[11px] text-ash">{metric.label}</dt>
+            <dd className="mt-0.5 font-mono text-sm tabular-nums">
+              {metric.reading}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p className="flex gap-4 px-5 pt-3 font-mono text-[11px] text-ash">
+        <span>{call.siteKind ?? 'scoping'}</span>
+        <span>{call.siteStatus}</span>
+      </p>
+
+      <ol className="max-h-80 space-y-2.5 overflow-y-auto px-5 pt-3 pb-5">
+        {call.transcript.length === 0 && (
+          <li className="text-sm text-ash">Listening for the first turn…</li>
+        )}
+        {call.transcript.slice(-12).map((line, index) => (
+          <li
+            key={`${line.at}-${index}`}
+            className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-3 text-sm leading-relaxed"
+          >
+            <span
+              className={cn(
+                'pt-0.5 font-mono text-[11px]',
+                line.role === 'caller' ? 'text-ash' : 'text-flare',
+              )}
+            >
+              {line.role === 'caller' ? 'caller' : 'maya'}
+            </span>
+            <span
+              className={
+                line.role === 'caller' ? 'text-chalk/75' : 'text-chalk'
+              }
+            >
+              {line.text}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </article>
   )
 }

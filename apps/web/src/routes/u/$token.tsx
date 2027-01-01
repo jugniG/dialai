@@ -1,5 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import { Check, ImagePlus, X } from 'lucide-react'
+import { Wordmark, telHref } from '#/components/brand'
 import { env } from '#/env'
 
 export const Route = createFileRoute('/u/$token')({
@@ -13,6 +15,7 @@ type UploadResponse = {
 }
 
 const phone = env.VITE_DEMO_PHONE_NUMBER
+const MAX_PHOTOS = 10
 
 function UploadPage() {
   const { token } = Route.useParams()
@@ -34,7 +37,9 @@ function UploadPage() {
     if (!list) return
     setError(null)
     setResult(null)
-    setFiles((previous) => [...previous, ...Array.from(list)].slice(0, 10))
+    setFiles((previous) =>
+      [...previous, ...Array.from(list)].slice(0, MAX_PHOTOS),
+    )
   }
 
   async function submit() {
@@ -51,8 +56,7 @@ function UploadPage() {
         body: form,
       })
       const payload = (await response.json()) as
-        | UploadResponse
-        | { error?: string }
+        UploadResponse | { error?: string }
       if (!response.ok) {
         setError(
           'error' in payload && payload.error
@@ -71,77 +75,88 @@ function UploadPage() {
     }
   }
 
-  return (
-    <div className="min-h-screen bg-[#f6f2ea] px-5 py-10 text-[#191814] sm:py-16">
-      <div className="mx-auto max-w-xl">
-        <div className="flex items-center gap-2.5">
-          <span className="grid size-7 place-items-center rounded-full bg-[#191814] text-[11px] font-bold text-[#f6f2ea]">
-            D
-          </span>
-          <span className="text-sm font-semibold tracking-tight">DialSite</span>
-        </div>
+  const sendLabel =
+    files.length === 0
+      ? 'Choose photos first'
+      : `Send ${files.length} photo${files.length === 1 ? '' : 's'}`
 
-        <div className="mt-8 rounded-[1.75rem] border border-[#191814]/10 bg-[#fffdf8] p-6 sm:p-8">
-          <p className="text-[11px] font-semibold tracking-[0.2em] text-[#8a8270] uppercase">
-            Photo upload
-          </p>
-          <h1 className="mt-3 text-3xl font-medium tracking-tight">
+  return (
+    <div className="min-h-dvh bg-paper text-ink">
+      <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pt-6 pb-28 sm:pt-10">
+        <Wordmark name="DialSite" />
+
+        <main className="mt-12 flex-1">
+          <h1 className="text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em]">
             Send photos for your site.
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#5f5a4c]">
-            Maya will add them to the page and mention them on your call. JPG,
-            PNG, WebP or HEIC, up to 10 MB each.
+          <p className="mt-3 text-[15px] leading-relaxed text-graphite">
+            Maya adds them to your page and will mention them on the call.
           </p>
 
           {result ? (
-            <div className="mt-7 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-              <p className="font-medium text-emerald-900">
+            <section aria-live="polite" className="mt-10 animate-rise">
+              <p className="flex items-center gap-2.5 text-lg font-semibold">
+                <span className="grid size-6 place-items-center rounded-full bg-go text-sheet">
+                  <Check className="size-3.5" aria-hidden="true" />
+                </span>
                 Got {result.saved.length} photo
-                {result.saved.length === 1 ? '' : 's'}. Maya is adding them now.
+                {result.saved.length === 1 ? '' : 's'}.
               </p>
+
               {result.saved.length > 0 && (
-                <ul className="mt-2 space-y-1 text-xs text-emerald-800">
-                  {result.saved.map((photo) => (
-                    <li key={photo.file}>{photo.caption}</li>
-                  ))}
-                </ul>
+                <div className="mt-6">
+                  <p className="font-mono text-[11px] text-graphite">
+                    What Maya sees
+                  </p>
+                  <ul className="mt-2 divide-y divide-rule border-y border-rule">
+                    {result.saved.map((photo) => (
+                      <li key={photo.file} className="py-3 text-[15px]">
+                        {photo.caption}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
+
               {result.skipped.length > 0 && (
-                <p className="mt-2 text-xs text-amber-800">
+                <p className="mt-4 border-l-2 border-signal pl-3 text-sm text-graphite">
                   Skipped: {result.skipped.join('; ')}
                 </p>
               )}
-              <div className="mt-5 flex flex-wrap gap-3">
+
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/s/$siteId"
                   params={{ siteId: result.siteId }}
-                  className="inline-flex h-10 items-center rounded-full bg-[#191814] px-4 text-sm font-medium text-[#f6f2ea]"
+                  className="inline-flex h-11 items-center rounded-md bg-ink px-5 text-sm font-medium text-paper transition-colors hover:bg-ink-hover"
                 >
                   See your site
                 </Link>
                 <button
                   type="button"
                   onClick={() => setResult(null)}
-                  className="inline-flex h-10 items-center rounded-full border border-[#191814]/15 px-4 text-sm font-medium"
+                  className="inline-flex h-11 items-center rounded-md px-4 text-sm font-medium ring-1 ring-rule transition-colors ring-inset hover:ring-ink"
                 >
                   Send more
                 </button>
               </div>
-            </div>
+            </section>
           ) : (
             <>
               <label
                 htmlFor="photos"
-                className="mt-7 flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-[#191814]/20 bg-[#f6f2ea] px-6 py-10 text-center transition hover:border-[#191814]/45"
+                className="mt-10 flex cursor-pointer items-center gap-4 rounded-lg border border-dashed border-ink/30 bg-sheet px-5 py-6 transition-colors hover:border-ink has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-signal"
               >
-                <span className="grid size-11 place-items-center rounded-full bg-white text-lg shadow-sm">
-                  +
+                <span className="grid size-12 shrink-0 place-items-center rounded-md bg-paper ring-1 ring-rule">
+                  <ImagePlus className="size-5" aria-hidden="true" />
                 </span>
-                <span className="mt-3 text-sm font-medium">
-                  Choose photos from your phone
-                </span>
-                <span className="mt-1 text-xs text-[#8a8270]">
-                  You can pick up to 10 at once
+                <span>
+                  <span className="block text-[15px] font-semibold">
+                    {files.length === 0 ? 'Choose photos' : 'Add more photos'}
+                  </span>
+                  <span className="mt-0.5 block font-mono text-[11px] text-graphite">
+                    JPG, PNG, WebP or HEIC · 10 MB each · {MAX_PHOTOS} max
+                  </span>
                 </span>
                 <input
                   id="photos"
@@ -157,63 +172,85 @@ function UploadPage() {
               </label>
 
               {previews.length > 0 && (
-                <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4">
+                <ul
+                  aria-label="Photos ready to send"
+                  className="mt-4 grid grid-cols-3 gap-2"
+                >
                   {previews.map((url, index) => (
-                    <div
+                    <li
                       key={url}
-                      className="group relative aspect-square overflow-hidden rounded-xl bg-neutral-100"
+                      className="relative aspect-square animate-rise overflow-hidden rounded-md bg-sheet ring-1 ring-rule"
                     >
                       <img
                         src={url}
-                        alt=""
+                        alt={files[index]?.name ?? 'Selected photo'}
                         className="size-full object-cover"
                       />
                       <button
                         type="button"
-                        aria-label="Remove photo"
+                        aria-label={`Remove ${files[index]?.name ?? 'photo'}`}
                         onClick={() =>
                           setFiles((previous) =>
                             previous.filter((_, i) => i !== index),
                           )
                         }
-                        className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-black/60 text-xs text-white opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100"
+                        className="absolute top-1 right-1 grid size-8 place-items-center rounded-full bg-ink/75 text-paper transition-colors hover:bg-ink"
                       >
-                        ×
+                        <X className="size-3.5" aria-hidden="true" />
                       </button>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
 
               {error && (
-                <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+                <p
+                  role="alert"
+                  className="mt-5 border-l-2 border-signal pl-3 text-sm text-ink"
+                >
                   {error}
                 </p>
               )}
-
-              <button
-                type="button"
-                disabled={files.length === 0 || uploading}
-                onClick={() => void submit()}
-                className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#191814] px-6 text-sm font-medium text-[#f6f2ea] transition enabled:hover:bg-[#33312a] disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                {uploading ? (
-                  <>
-                    <span className="size-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                    Sending…
-                  </>
-                ) : (
-                  `Send ${files.length || ''} photo${files.length === 1 ? '' : 's'}`
-                )}
-              </button>
             </>
           )}
-        </div>
+        </main>
 
-        <p className="mt-5 text-center text-xs text-[#8a8270]">
-          Need help? Call {phone}. This link works for 24 hours.
+        <p className="mt-12 text-xs leading-relaxed text-graphite">
+          This link works for 24 hours. Stuck?{' '}
+          <a
+            href={telHref(phone)}
+            className="text-ink underline decoration-rule underline-offset-2 hover:decoration-ink"
+          >
+            Call {phone}
+          </a>
+          .
         </p>
       </div>
+
+      {!result && (
+        <div className="fixed inset-x-0 bottom-0 border-t border-rule bg-paper/95 px-5 py-3 backdrop-blur-sm">
+          <div className="mx-auto max-w-lg">
+            <button
+              type="button"
+              disabled={files.length === 0 || uploading}
+              onClick={() => void submit()}
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-ink px-6 text-[15px] font-medium text-paper transition-colors enabled:hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {uploading ? (
+                <>
+                  <span
+                    className="size-3.5 animate-spin rounded-full border-2 border-paper/40 border-t-paper"
+                    aria-hidden="true"
+                  />
+                  Sending…
+                </>
+              ) : (
+                sendLabel
+              )}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

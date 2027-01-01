@@ -1,7 +1,10 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import type { OrderSummary, SiteStatus } from '@dialsite/shared'
+import { BrandMark, Wordmark, telHref } from '#/components/brand'
 import { env } from '#/env'
+import { cn } from '#/lib/utils'
 
 export const Route = createFileRoute('/orders/$token')({
   component: OrdersPage,
@@ -17,12 +20,22 @@ type OrdersResponse = {
   orders: OrderSummary[]
 }
 
-const money = (cents: number) => `$${(cents / 100).toFixed(2)}`
+const currency = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+})
+const money = (cents: number) => currency.format(cents / 100)
+const orderTime = new Intl.DateTimeFormat(undefined, {
+  month: 'short',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+})
 const phone = env.VITE_DEMO_PHONE_NUMBER
 
 function OrdersPage() {
   const { token } = Route.useParams()
-  const [data, setData] = useState<OrdersResponse | null>(null)
+  const [orders, setOrders] = useState<OrdersResponse | null>(null)
   const [missing, setMissing] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -39,10 +52,11 @@ function OrdersPage() {
         }
         if (!response.ok) throw new Error(`orders returned ${response.status}`)
         const payload = (await response.json()) as OrdersResponse
-        if (!cancelled) setData(payload)
+        if (!cancelled) setOrders(payload)
       } catch (caught) {
         console.error('[orders] load failed:', caught)
-        if (!cancelled) setError('Could not load your orders. Try again.')
+        if (!cancelled)
+          setError('Could not load your orders. Check your signal and reload.')
       }
     })()
     return () => {
@@ -52,151 +66,160 @@ function OrdersPage() {
 
   if (missing) {
     return (
-      <main className="grid min-h-screen place-items-center bg-[#f6f2ea] px-6">
-        <div className="max-w-sm text-center">
-          <p className="text-sm tracking-[0.2em] text-neutral-500 uppercase">
-            DialSite
-          </p>
-          <h1 className="mt-3 text-2xl font-medium">
-            This orders link is not active.
+      <main className="grid min-h-dvh place-items-center bg-paper px-6 text-ink">
+        <div className="max-w-sm">
+          <BrandMark className="size-8" />
+          <h1 className="mt-6 text-2xl font-semibold tracking-tight">
+            This orders link isn’t active.
           </h1>
-          <p className="mt-2 text-sm text-neutral-600">
-            Call {phone} and we can send a new one.
+          <p className="mt-2 text-[15px] leading-relaxed text-graphite">
+            Call{' '}
+            <a
+              href={telHref(phone)}
+              className="text-ink underline underline-offset-2"
+            >
+              {phone}
+            </a>{' '}
+            and we can text you a new one.
           </p>
         </div>
       </main>
     )
   }
 
-  const paid = data?.orders.filter((order) => order.status === 'paid') ?? []
+  const paid = orders?.orders.filter((order) => order.status === 'paid') ?? []
   const revenue = paid.reduce((sum, order) => sum + order.amount, 0)
 
   return (
-    <div className="min-h-screen bg-[#f6f2ea] px-5 py-10 text-[#191814] sm:py-14">
-      <div className="mx-auto max-w-3xl">
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-7 place-items-center rounded-full bg-[#191814] text-[11px] font-bold text-[#f6f2ea]">
-              D
-            </span>
-            <span className="text-sm font-semibold tracking-tight">DialSite</span>
-            <span className="text-neutral-300">/</span>
-            <span className="text-sm text-neutral-500">Orders</span>
-          </div>
-          {data && (
+    <div className="min-h-dvh bg-paper text-ink">
+      <div className="mx-auto max-w-3xl px-5 py-6 sm:py-10">
+        <header className="flex items-center justify-between gap-4">
+          <Wordmark name="DialSite" />
+          {orders && (
             <Link
               to="/s/$siteId"
-              params={{ siteId: data.site.id }}
-              className="text-xs font-medium text-neutral-500 underline-offset-4 hover:underline"
+              params={{ siteId: orders.site.id }}
+              className="inline-flex items-center gap-1 text-sm text-graphite transition-colors hover:text-ink"
             >
-              View your site
+              Your site
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </Link>
           )}
         </header>
 
-        <div className="mt-8 rounded-[1.75rem] border border-[#191814]/10 bg-[#fffdf8] p-6 sm:p-8">
-          <p className="text-[11px] font-semibold tracking-[0.2em] text-[#8a8270] uppercase">
-            Your shop
-          </p>
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-medium tracking-tight">
-                {data?.site.slug ?? 'Orders'}
-              </h1>
-              <p className="mt-1 text-sm text-[#8a8270]">
-                Every paid order is texted to you as well.
-              </p>
+        <main className="mt-14">
+          <p className="font-mono text-[11px] text-graphite">Orders</p>
+          <h1 className="mt-1 text-[2rem] leading-[1.05] font-semibold tracking-[-0.03em] break-words">
+            {orders?.site.slug ?? 'Your shop'}
+          </h1>
+
+          <dl className="mt-10 grid grid-cols-2 border-y border-rule">
+            <div className="border-r border-rule py-5 pr-5">
+              <dt className="text-sm text-graphite">Paid orders</dt>
+              <dd className="mt-1 text-[2.75rem] leading-none font-semibold tabular-nums stretch-condensed">
+                {orders ? paid.length : '–'}
+              </dd>
             </div>
-            <div className="flex gap-6">
-              <div>
-                <p className="text-[11px] text-[#8a8270] uppercase">Orders</p>
-                <p className="mt-1 text-2xl font-medium">{paid.length}</p>
-              </div>
-              <div>
-                <p className="text-[11px] text-[#8a8270] uppercase">Revenue</p>
-                <p className="mt-1 text-2xl font-medium">{money(revenue)}</p>
-              </div>
+            <div className="py-5 pl-5">
+              <dt className="text-sm text-graphite">Revenue</dt>
+              <dd className="mt-1 text-[2.75rem] leading-none font-semibold tabular-nums stretch-condensed">
+                {orders ? money(revenue) : '–'}
+              </dd>
             </div>
-          </div>
+          </dl>
 
           {error && (
-            <p className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+            <p
+              role="alert"
+              className="mt-8 border-l-2 border-signal pl-3 text-sm"
+            >
               {error}
             </p>
           )}
 
-          {!data && !error && (
-            <div className="mt-10 flex items-center gap-2 text-sm text-neutral-400">
-              <span className="size-3 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-800" />
-              Loading orders…
-            </div>
+          {!orders && !error && (
+            <ul
+              aria-label="Loading orders"
+              className="mt-4 divide-y divide-rule"
+            >
+              {[0, 1, 2].map((row) => (
+                <li key={row} className="flex justify-between gap-6 py-5">
+                  <div className="h-3 w-40 animate-pulse rounded-sm bg-rule" />
+                  <div className="h-3 w-16 animate-pulse rounded-sm bg-rule" />
+                </li>
+              ))}
+            </ul>
           )}
 
-          {data && data.orders.length === 0 && (
-            <div className="mt-10 rounded-2xl border border-dashed border-[#191814]/15 px-6 py-10 text-center">
-              <p className="text-sm font-medium">No orders yet.</p>
-              <p className="mt-1 text-sm text-[#8a8270]">
-                Share your live link and the first one will show up here.
+          {orders && orders.orders.length === 0 && (
+            <div className="mt-10">
+              <p className="text-lg font-semibold">No orders yet.</p>
+              <p className="mt-1 max-w-sm text-[15px] leading-relaxed text-graphite">
+                Share your site’s link with customers. Each order shows up here
+                and is texted to you.
               </p>
             </div>
           )}
 
-          <ul className="mt-8 space-y-3">
-            {data?.orders.map((order) => (
-              <li
-                key={order.id}
-                className="rounded-2xl border border-[#191814]/10 bg-[#f6f2ea] px-4 py-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-medium">
-                      {order.customerName
-                        ? `Order from ${order.customerName}`
-                        : 'New order'}
+          {orders && orders.orders.length > 0 && (
+            <ol className="divide-y divide-rule border-b border-rule">
+              {orders.orders.map((order) => (
+                <li
+                  key={order.id}
+                  className="grid animate-rise gap-x-6 gap-y-3 py-5 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]"
+                >
+                  <time
+                    dateTime={order.createdAt}
+                    className="font-mono text-[11px] text-graphite sm:pt-1"
+                  >
+                    {orderTime.format(new Date(order.createdAt))}
+                  </time>
+                  <div className="min-w-0">
+                    <p className="font-semibold">
+                      {order.customerName || 'Customer'}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#8a8270]">
-                      {new Date(order.createdAt).toLocaleString([], {
-                        month: 'short',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </p>
+                    <ul className="mt-1.5 space-y-0.5 text-sm text-graphite">
+                      {order.items.map((item) => (
+                        <li key={item.id} className="flex gap-3">
+                          <span className="tabular-nums">{item.quantity}×</span>
+                          <span className="min-w-0 flex-1 truncate">
+                            {item.name}
+                          </span>
+                          <span className="tabular-nums">
+                            {money(item.price * item.quantity)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="text-right">
-                    <p className="text-sm font-medium">{money(order.amount)}</p>
+                  <div className="flex items-baseline justify-between gap-4 sm:block sm:text-right">
+                    <p className="text-lg font-semibold tabular-nums">
+                      {money(order.amount)}
+                    </p>
                     <p
-                      className={
-                        order.status === 'paid'
-                          ? 'mt-0.5 text-[11px] font-medium text-emerald-700'
-                          : 'mt-0.5 text-[11px] font-medium text-amber-700'
-                      }
+                      className={cn(
+                        'mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11px]',
+                        order.status === 'paid' ? 'text-go' : 'text-graphite',
+                      )}
                     >
-                      {order.status === 'paid'
-                        ? 'Paid'
-                        : 'Waiting for payment'}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'size-1.5 rounded-full',
+                          order.status === 'paid' ? 'bg-go' : 'bg-graphite',
+                        )}
+                      />
+                      {order.status === 'paid' ? 'Paid' : 'Awaiting payment'}
                     </p>
                   </div>
-                </div>
-                <ul className="mt-3 space-y-1 text-sm text-[#5f5a4c]">
-                  {order.items.map((item) => (
-                    <li key={item.id} className="flex justify-between gap-3">
-                      <span>
-                        {item.quantity}× {item.name}
-                      </span>
-                      <span className="text-[#8a8270]">
-                        {money(item.price * item.quantity)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </main>
 
-        <p className="mt-5 text-center text-xs text-[#8a8270]">
-          Keep this link private. It is the key to your orders.
+        <p className="mt-10 text-xs text-graphite">
+          Keep this link private. Anyone with it can see your orders.
         </p>
       </div>
     </div>
